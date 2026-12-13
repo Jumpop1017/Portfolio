@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vivares Yonel — Visual artist</title>
+<meta name="claude:search" content="Portfolio d'un artiste visuel conçu comme un petit système d'exploitation rétro. En faisant défiler l'écran d'accueil, le nom s'efface et le drapeau s'ouvre en fente de lecteur d'où sortent trois disquettes en 3D, Vidéo, Image et Projet, qui s'animent au survol avec un aperçu flou et tournant de leur contenu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Inter:wght@300;400;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070707;--green:#80AF82;--red:#AA5252;--ink:#E9EFE9;--ease:cubic-bezier(.16,1,.3,1)}
+
+:root{--mono:'IBM Plex Mono',monospace;--sans:Inter,system-ui,sans-serif}
+@font-face{font-family:Boba;src:url(boba.woff2) format('woff2');font-display:block}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip}
+body.lock{overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+#track{height:190vh;position:relative}
+.stage{position:fixed;inset:0;overflow:clip}
+.stage>*{position:absolute;inset:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="track">
+<div class="stage" id="stage">
+
+<style>
+.bg{pointer-events:none;overflow:clip}
+.layer{position:absolute;inset:0;opacity:0;transition:opacity .8s var(--ease);will-change:opacity}
+#bg.arrive .layer{transition:none}
+.layer.on{opacity:.8}
+.spin{position:absolute;left:50%;top:50%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;background:#070707 center/cover no-repeat;will-change:transform;animation:spin 70s linear infinite}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(7,7,7,.25) 20%,#070707 95%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<div class="bg" id="bg"></div>
+
+<style>
+#intro{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+#intro h1{margin:0;font:400 clamp(72px,21vw,300px)/.8 Boba,'Big Shoulders Display',Impact,'Arial Narrow',sans-serif;color:var(--green);display:flex;flex-wrap:wrap;justify-content:center;gap:0 .14em}
+#intro h1 span{display:inline-block;padding-bottom:.04em}
+#intro h1 i{display:inline-block;font-style:normal;will-change:transform,opacity}
+#intro h1 i b{display:inline-block;font-weight:inherit;transform:translateY(105%);opacity:0;animation:rise 1s var(--ease) forwards}
+#intro p{margin:0;font:300 clamp(18px,2.9vw,42px)/1 var(--sans);color:var(--red);letter-spacing:.02em}
+#intro p span{display:inline-block;opacity:0;animation:fade .9s .9s var(--ease) forwards}
+.flag{width:clamp(48px,5.3vw,76px);margin-top:12px;display:grid;opacity:0;animation:fade .8s 1.3s var(--ease) forwards}
+.flag b{height:clamp(12px,1.15vw,16px);transform:scaleX(0);animation:wipe .9s 1.3s var(--ease) forwards}
+.flag b:nth-child(1){background:#680D0D}.flag b:nth-child(2){background:#003C04;animation-delay:1.45s}.flag b:nth-child(3){background:#141414;box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);animation-delay:1.6s}
+@property --peek{syntax:'<length>';inherits:true;initial-value:0px}
+#intro h1{position:relative}
+@keyframes peekBig{0%,100%{--peek:0px}40%,60%{--peek:.42em}}
+#intro h1>span{will-change:transform,opacity;position:relative}
+#intro h1.moving>span::after{display:none}
+#intro h1>span::after{content:attr(data-w);position:absolute;left:0;top:0;z-index:-1;color:transparent;text-shadow:0 0 .06em rgba(128,175,130,.6),0 0 .18em rgba(128,175,130,.25);pointer-events:none;opacity:0;animation:pulse 3.6s 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.1}50%{opacity:.65}}
+@keyframes wipe{to{transform:none}}
+@keyframes rise{to{transform:none;opacity:1}}
+@keyframes fade{to{opacity:1}}
+</style>
+<style>
+#reel{pointer-events:none;overflow:clip;opacity:.26;transition:opacity .3s}
+#reel .rl{position:absolute;left:50%;top:50%;width:max(100vw,56.25vh);aspect-ratio:9/16;transform:translate(-50%,-50%);background-size:800% 100%;background-repeat:no-repeat;filter:blur(2.5px) saturate(.9);opacity:0;transition:opacity 1.2s var(--ease);animation:flip 2s steps(8,jump-none) infinite}
+#reel .rl.on{opacity:1}
+#reel::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(7,7,7,.35) 30%,#070707 85%)}
+</style>
+<div id="reel" aria-hidden="true"><div class="rl"></div><div class="rl"></div></div>
+<div id="intro" aria-label="Accueil">
+<h1 aria-label="Vivares Yonel"></h1>
+<p id="sub"><span>VISUAL ARTIST</span></p>
+<div id="flag" aria-hidden="true"><div class="flag"><b></b><b></b><b></b></div></div>
+</div>
+
+<style>
+#menu{display:flex;align-items:center;justify-content:center}
+.disks{position:relative;display:flex;gap:clamp(12px,6vw,96px);padding:24px;perspective:1100px;justify-content:center}
+.rise{transform-style:preserve-3d;will-change:transform,opacity;transform-origin:50% 100%}
+.disks.wait{pointer-events:none}
+.disk{position:relative;display:block;width:clamp(96px,22vw,312px);aspect-ratio:312/356;transform-style:preserve-3d;outline:none;transition:transform .7s var(--ease)}
+.float{position:absolute;inset:0;transform-style:preserve-3d;animation:bob 6s ease-in-out infinite;animation-delay:var(--d)}
+.obj{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(10deg) rotateY(-16deg);transition:transform .8s var(--ease)}
+.obj>*{position:absolute;inset:0;border-radius:12.8%/11.2%;transition:filter .6s var(--ease)}
+.edge{background:var(--c);transform:translateZ(var(--z))}
+.face svg{width:100%;height:100%;display:block}
+.shadow{position:absolute;left:8%;right:8%;bottom:-11%;height:14%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),transparent);transition:transform .7s var(--ease),opacity .7s;transform:translateZ(-60px)}
+.scr{fill:#1b1b1b}
+.lbl{fill:#80AF82;transition:fill .4s;white-space:pre}
+.disk.hot .lbl{fill:#B9E3BB}
+.slide{transition:transform .6s var(--ease)}
+.disks.peek .disk{transform:scale(.88)}
+.obj>.stickers{border-radius:0;transform:translateZ(4px);transform-style:preserve-3d;pointer-events:none}
+.stickers{container-type:inline-size}
+.stickers.many .stk{font-size:4.3cqw}
+.stk{position:absolute;display:block;padding:.45em .7em;font:500 5.4cqw/1 var(--mono);font-style:normal;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;border:.5cqw solid #f4f4f0;box-shadow:0 .6cqw 1.2cqw rgba(0,0,0,.35);transform:rotate(var(--r));transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.stk::after{content:"";position:absolute;right:-.5cqw;top:-.5cqw;width:2.6cqw;height:2.6cqw;background:linear-gradient(225deg,#f4f4f0 50%,rgba(0,0,0,.18) 50%);border-radius:0 inherit 0 0}
+.disk.hot .stk{transform:translateZ(6px) rotate(calc(var(--r) * .6)) scale(1.06);box-shadow:0 1.4cqw 2.4cqw rgba(0,0,0,.45)}
+.obj>.dim{background:#070707;opacity:0;transform:translateZ(10px);transition:opacity .6s var(--ease);pointer-events:none}
+.disks.peek .disk:not(.hot) .dim{opacity:.62}
+.halo{position:absolute;inset:-18% -24%;border-radius:50%;background:radial-gradient(closest-side,rgba(128,175,130,.55) 55%,rgba(128,175,130,.2) 78%,transparent);opacity:0;transform:translateZ(-40px) scale(.8);transition:opacity .6s var(--ease),transform .8s var(--ease);pointer-events:none}
+.disk.hot .halo{opacity:1;transform:translateZ(-40px) scale(1)}
+.disks .disk.hot{transform:translateY(-22px) scale(1.14)}
+.disk.hot .obj{transform:translateZ(40px) rotateX(calc(4deg + var(--rx,0deg))) rotateY(calc(-6deg + var(--ry,0deg)))}
+.disk.hot .shadow{transform:translateZ(-60px) scale(1.2);opacity:.6}
+.disk.hot .slide{transform:translateY(-6px)}
+.disk:focus-visible .face{outline:2px solid var(--green);outline-offset:8px}
+@keyframes bob{50%{transform:translateY(-8px) rotateZ(.6deg)}}
+.cap{position:absolute;bottom:92px;left:0;right:0;margin:0;text-align:center;font:500 13px var(--mono);color:#7d8c7e;transition:opacity .4s}
+.tag{position:absolute;left:0;right:0;bottom:84px;margin:0 auto;max-width:min(88vw,560px);padding:0 16px;text-align:center;font:500 14px/1.45 var(--mono);color:#B9E3BB;min-height:2.9em;pointer-events:none}
+.tag.swap{animation:dIn .7s var(--ease) both}
+.dots{display:none}
+@media (max-width:700px){
+.tag{bottom:114px;font-size:13px}
+.disks{width:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;justify-content:flex-start;gap:10vw;padding:90px 19vw 70px}
+.disks::-webkit-scrollbar{display:none}
+.disks.wait{scroll-snap-type:none}
+#intro h1{font-size:52vw;flex-direction:column;align-items:center;line-height:.8}
+.rise{flex:none;scroll-snap-align:center;scroll-snap-stop:always}
+.disk{transition-duration:.35s}
+.obj{transition-duration:.4s}
+.halo,.obj>.dim{transition-duration:.35s}
+.layer{transition-duration:.45s}
+.disk{width:62vw;max-width:300px}
+.disks.peek .disk{transform:scale(.86)}
+.disks .disk.hot{transform:translateY(-14px) scale(1.06)}
+.disk.hot .obj{animation:sway 5s ease-in-out infinite}
+.dots{display:flex;position:absolute;left:0;right:0;bottom:64px;justify-content:center;gap:4px;transition:opacity .4s}
+.dots button{width:44px;height:44px;display:grid;place-items:center}
+.dots button::after{content:"";width:8px;height:8px;border-radius:50%;background:#3a423b;transition:background .3s,transform .3s}
+.dots button.lit::after{box-shadow:0 0 10px 2px rgba(128,175,130,.7)}
+.dots button.on::after{background:var(--green);transform:scale(1.3)}
+.spin{width:130vmax;height:130vmax;margin:-65vmax 0 0 -65vmax}
+.sample{top:auto!important;bottom:12px;left:0;right:0;text-align:center}
+}
+@keyframes sway{0%,100%{transform:translateZ(30px) rotateX(6deg) rotateY(-14deg)}50%{transform:translateZ(30px) rotateX(2deg) rotateY(10deg)}}
+.sample{position:absolute;top:18px;right:20px;font-size:12px;color:#5d655e}
+.ahint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;min-height:44px;justify-content:center;text-decoration:none;font:500 13px var(--mono);letter-spacing:.04em;color:#9fbf9f;opacity:0;transition:opacity .4s;white-space:nowrap}
+.ahint .cur{animation:blink 1s steps(1) infinite}
+.ahint svg{animation:blink 1.6s infinite}
+#menu.away .cap,#menu.away .tag,#menu.away .dots,#menu.away .sample,#menu.away .ahint{opacity:0!important;pointer-events:none}
+#menu.away .disks{pointer-events:none}
+@media (max-width:700px){.ahint{bottom:26px;flex-direction:row;gap:8px;min-height:36px}.sample{bottom:4px!important;font-size:11px}}
+</style>
+<section id="menu" aria-label="Menu">
+<div class="disks wait" id="disks"></div>
+<p class="cap" id="cap">choisis une disquette</p>
+<div class="dots" id="dots"></div>
+<p class="tag" id="tag" aria-live="polite"></p>
+<a class="ahint" href="#apropos" id="ahint"><span>À PROPOS<b class="cur">_</b></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></a>
+<span class="sample" id="sample">aperçus d'exemple, à remplacer par tes médias · build 0720</span>
+</section>
+
+<style>
+.hint{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:44px;justify-content:center;text-decoration:none;font:500 13px var(--mono);color:#6d7a6e;opacity:0;animation:fade .6s 2.2s forwards,blink 1.6s 2.8s infinite}
+.hint .cur{font-weight:500;animation:blink 1s steps(1) infinite}
+.hint{color:#9fbf9f!important;letter-spacing:.04em}
+.stage>.hint{inset:auto auto 32px 50%;transform:translateX(-50%)}
+@keyframes blink{50%{opacity:.25}}
+</style>
+
+<style>
+#about{z-index:4;visibility:hidden;opacity:0;pointer-events:none;background:radial-gradient(ellipse at 50% 30%,rgba(14,56,58,.18),transparent 70%),rgba(7,7,7,.94)}
+#about.on{pointer-events:auto}
+.ab-in{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:max(40px,7vh) 22px 56px;display:flex;flex-direction:column;align-items:center;will-change:transform}
+.ab-in>*{width:100%;max-width:600px;flex:none}
+.ab-back{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin-bottom:max(16px,4vh);font:500 12px var(--mono);letter-spacing:.06em;color:#6d7a6e;transition:color .3s}
+.ab-back:hover,.ab-back.lit{color:#B9E3BB}
+.ab-k{margin:0 0 10px;font:500 12px var(--mono);letter-spacing:.06em;color:#6d7a6e}
+.ab-k .cur{animation:blink 1s steps(1) infinite}
+.ab-name{margin:0;font:400 clamp(64px,16vw,150px)/.82 Boba,var(--sans);color:var(--green);text-shadow:0 0 .06em rgba(128,175,130,.6),0 0 .18em rgba(128,175,130,.25)}
+.ab-role{margin:12px 0 28px;font:300 14px var(--sans);letter-spacing:.2em;color:var(--red)}
+.ab-txt{margin:0 0 18px;font:400 17px/1.65 var(--sans);color:#d6dcd6}
+.ab-cta{margin:0 0 36px;font:500 15px/1.55 var(--mono);color:#B9E3BB}
+.ab-form{position:relative;margin:0 0 22px;padding:22px 20px 20px;border:1px solid #243024;border-radius:14px;background:rgba(14,56,58,.14)}
+.ab-f{display:block;margin:0 0 18px}
+.ab-f>span,.ab-l{display:block;margin:0 0 7px;font:500 12px var(--mono);letter-spacing:.06em;color:var(--green)}
+.ab-f input,.ab-f textarea{display:block;width:100%;padding:12px;border:1px solid #2a352a;border-radius:8px;background:#070707;color:var(--ink);caret-color:var(--green);font:400 16px/1.45 var(--mono);outline:none;resize:vertical;transition:border-color .3s,box-shadow .3s}
+.ab-f input:focus,.ab-f textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(128,175,130,.16)}
+.ab-f input::placeholder,.ab-f textarea::placeholder{color:#4a554b}
+.ab-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;border:0}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid #2a352a;border-radius:999px;font:500 13px var(--mono);color:#9fb0a0;cursor:pointer;transition:background .25s,color .25s,border-color .25s,box-shadow .3s}
+.chip input:checked+span{background:var(--green);border-color:var(--green);color:#070707;box-shadow:0 0 14px rgba(128,175,130,.35)}
+.chip input:focus-visible+span{outline:2px solid var(--green);outline-offset:2px}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.ab-send{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;border:1px solid var(--green);border-radius:10px;font:600 14px var(--mono);letter-spacing:.14em;color:var(--green);transition:background .25s,color .25s,box-shadow .3s}
+.ab-send:hover,.ab-send.lit{background:var(--green);color:#070707;box-shadow:0 0 22px rgba(128,175,130,.4)}
+.ab-send[disabled]{pointer-events:none;opacity:.75}
+.ab-bar{display:block;height:6px;margin:14px 0 0;border:1px solid #2a352a;border-radius:3px;overflow:hidden;opacity:0;transition:opacity .3s}
+.ab-bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--green) 0 6px,transparent 6px 8px);transition:width .5s var(--ease)}
+.ab-form.busy .ab-bar,.ab-form.done .ab-bar{opacity:1}
+.ab-st{min-height:1.5em;margin:12px 0 0;text-align:center;font:500 13px/1.5 var(--mono);color:#9fb0a0}
+.ab-st.ok{color:#B9E3BB}.ab-st.err{color:#d98a8a}
+.ab-st .cur{animation:blink 1s steps(1) infinite}
+.ab-ig{display:flex;align-items:center;gap:14px;min-height:68px;padding:14px 18px;border-radius:14px;background:var(--green);color:#070707;text-decoration:none;transition:transform .35s var(--ease),box-shadow .35s}
+.ab-ig:hover,.ab-ig:active{transform:translateY(-2px);box-shadow:0 0 28px rgba(128,175,130,.45)}
+.ab-ig svg{flex:none}
+.ab-ig small{display:block;font:600 11px var(--mono);letter-spacing:.12em;opacity:.7}
+.ab-ig b{display:block;font:600 21px/1.2 var(--sans)}
+.ab-ig .arr{margin-left:auto;font:600 20px var(--sans)}
+.ab-foot{margin:34px 0 0;text-align:center;font:500 11px var(--mono);letter-spacing:.06em;color:#454d46}
+@media (max-width:700px){.ab-txt{font-size:16px}.ab-form{padding:18px 16px 16px}}
+</style>
+<section id="about" aria-label="À propos">
+<div class="ab-in" id="abIn">
+<button class="ab-back" id="abBack" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10l5-5 5 5"/></svg>DISQUETTES</button>
+<p class="ab-k">&gt; PROFIL<b class="cur">_</b></p>
+<h2 class="ab-name">VIVARES YONEL</h2>
+<p class="ab-role">VISUAL ARTIST</p>
+<p class="ab-txt">Je suis VIVARES Yonel, artiste visuel originaire de la Martinique. Passionné d'image depuis toujours, j'ai débuté en autodidacte, puis j'ai suivi une formation de montage et post-production avec des notions de 3D.</p>
+<p class="ab-txt">Réalisateur, monteur, motion designer, cadreur, graphiste et photographe, je travaille l'image sous toutes ses formes. Chaque projet est pour moi l'occasion de créer un univers qui lui est propre, de l'idée jusqu'au dernier plan.</p>
+<p class="ab-cta">Une idée, une marque à faire vivre ou une équipe à compléter ? Parlons-en, j'ai hâte de voir ce qu'on peut créer ensemble.</p>
+<form class="ab-form" id="abForm" novalidate>
+<p class="ab-k">&gt; MESSAGE DIRECT<b class="cur">_</b></p>
+<label class="ab-f"><span>NOM_</span><input name="name" autocomplete="name" required maxlength="120" placeholder="Votre nom"></label>
+<label class="ab-f"><span>E-MAIL_</span><input name="email" type="email" inputmode="email" autocomplete="email" required maxlength="160" placeholder="vous@exemple.com"></label>
+<fieldset class="ab-chips"><legend class="ab-l">TYPE DE PROJET_</legend>
+<label class="chip"><input type="radio" name="projet" value="Clip"><span>Clip</span></label>
+<label class="chip"><input type="radio" name="projet" value="Pub"><span>Pub</span></label>
+<label class="chip"><input type="radio" name="projet" value="Motion design"><span>Motion design</span></label>
+<label class="chip"><input type="radio" name="projet" value="Photo"><span>Photo</span></label>
+<label class="chip"><input type="radio" name="projet" value="Autre"><span>Autre</span></label>
+</fieldset>
+<label class="ab-f"><span>MESSAGE_</span><textarea name="message" rows="4" required maxlength="4000" placeholder="Parlez-moi de votre projet"></textarea></label>
+<input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="ab-send" id="abSend" type="submit">ENVOYER<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1.5l9 5.5-9 5.5z"/></svg></button>
+<span class="ab-bar" aria-hidden="true"><i></i></span>
+<p class="ab-st" id="abSt" aria-live="polite"></p>
+</form>
+<a class="ab-ig" href="https://instagram.com/plusdemain" target="_blank" rel="noopener"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg><span><small>CONTACT PRINCIPAL · INSTAGRAM</small><b>@plusdemain</b></span><span class="arr" aria-hidden="true">↗</span></a>
+<p class="ab-foot">© 2026 VIVARES Yonel · Visual artist</p>
+</div>
+</section>
+<a class="hint" href="#menu" id="hint"><span>INSÉREZ UNE DISQUETTE<b class="cur">_</b></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></a>
+
+</div>
+</div>
+<div id="track2" style="height:100vh" aria-hidden="true"></div>
+
+<style>
+#room{position:fixed;inset:0;z-index:10;background:var(--bg);overflow:auto;overscroll-behavior:contain}
+#room.off{pointer-events:none;visibility:hidden}
+#room>*{transition:opacity .5s var(--ease),transform .6s var(--ease)}
+#room.off>*,#room.enter>*{opacity:0;transform:translateY(18px)}
+.ins{position:fixed;inset:0;z-index:11;pointer-events:none}
+.ins-bg{position:absolute;inset:0;background:#070707}
+.ins-clip{position:absolute;left:0;right:0;top:0;overflow:hidden}
+.ins-disk{position:absolute;transform-origin:0 0;will-change:transform}
+.ins-disk svg{width:100%;height:100%;display:block}
+.ins-disk .stickers{position:absolute;inset:0}
+.ins-drive{position:absolute;left:50%;transform:translateX(-50%);filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
+.ins-drive svg{display:block;width:100%;height:auto}
+.ins-drive .led-on,.ins-drive .slot-on{opacity:0;transition:opacity .18s}
+.ins-drive.lit .led-on,.ins-drive.lit .slot-on{opacity:1}
+.ins-shade{position:absolute;left:50%;bottom:0;height:22px;transform:translateX(-50%);background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none}
+.ins-crt{position:absolute;left:0;right:0;height:3px;margin-top:-1.5px;background:#D8F2D9;box-shadow:0 0 22px 4px rgba(128,175,130,.8);transform:scaleX(0)}
+/* bandeau = corps de disquette */
+.drive{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:clamp(12px,2vw,24px);padding:14px clamp(14px,3vw,32px) 14px clamp(14px,3vw,32px);background:#909090;border-bottom:10px solid #7c7c7c;border-radius:0 0 28px 28px;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.drive .back{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 6px;font:500 14px var(--mono);color:#2b2b2b}
+.drive .back{border-radius:12px;padding:0 12px;transition:color .2s,background .2s,box-shadow .2s,transform .12s}
+.drive .back:hover,.drive .back:focus-visible,.drive .back.lit{color:#B9E3BB;background:#2b2b2b;box-shadow:0 0 0 1px rgba(128,175,130,.5),0 0 18px rgba(128,175,130,.35)}
+.drive .back:active{transform:scale(.95)}.drive .back:focus-visible{outline:2px solid #2b2b2b;outline-offset:2px;border-radius:8px}
+.label{flex:1;display:flex;align-items:baseline;gap:14px;background:#2b2b2b;border-radius:12px;padding:10px 18px;min-height:64px}
+.label h2{margin:0;font:500 clamp(28px,5vw,58px)/1 var(--mono);color:#B9E3BB;letter-spacing:.02em}
+.label span{font:500 13px var(--mono);color:#6d8a6e;white-space:nowrap}
+.seg{position:relative;z-index:3;display:grid;grid-template-columns:1fr 1fr;width:min(86vw,420px);margin:clamp(14px,3vh,28px) auto 0;padding:4px;border-radius:999px;background:#151a15;box-shadow:inset 0 0 0 1px rgba(128,175,130,.35),0 8px 24px rgba(0,0,0,.5)}
+.seg[hidden]{display:none}
+.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:#80AF82;box-shadow:0 0 18px rgba(128,175,130,.45);transition:transform .45s var(--ease)}
+.seg.g i{transform:translateX(100%)}
+.seg button{position:relative;min-height:48px;font:600 15px var(--mono);letter-spacing:.12em;color:#9fbf9f;transition:color .35s}
+.seg button.on{color:#070707}
+.seg button:focus{outline:none}.seg button:focus-visible{outline:2px solid #B9E3BB;outline-offset:2px;border-radius:999px}
+@media (max-width:700px){.seg{margin-top:max(14px,env(safe-area-inset-top))}}
+.carousel.glitch{animation:glitch .34s steps(5) both}
+@keyframes glitch{0%{transform:translateX(0);filter:none}20%{transform:translateX(-6px) skewX(4deg);filter:contrast(1.6) hue-rotate(40deg) brightness(1.4)}40%{transform:translateX(5px);filter:saturate(0) brightness(.4)}60%{transform:translateX(-3px) skewX(-3deg);filter:contrast(2) brightness(1.6)}80%{transform:translateX(2px);filter:brightness(.7)}100%{transform:none;filter:none}}
+.drive .brand{position:absolute;left:clamp(14px,3vw,32px);top:10px;height:20px;opacity:.32;pointer-events:none}
+.grille{width:clamp(40px,6vw,70px);align-self:stretch;margin:-14px calc(-1*clamp(14px,3vw,32px)) -14px 0;background:#404040 repeating-linear-gradient(#2a2a2a 0 3px,transparent 3px 7px);border-radius:0 0 28px 0}
+/* fichiers */
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(16px,2.5vw,28px);padding:clamp(20px,4vw,44px) clamp(14px,3vw,32px) 60px;max-width:1400px;margin:0 auto}
+.files.img{grid-template-columns:repeat(auto-fill,minmax(min(46%,220px),1fr))}
+.file{display:block;text-align:left;background:#404040;border-radius:18px;padding:10px 10px 14px;transition:transform .45s var(--ease),background .3s;outline:none}
+.file .scr{display:block;position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#2b2b2b}
+.files.img .file .scr{aspect-ratio:1/1}
+.file .scr div{position:absolute;inset:0;transition:transform .7s var(--ease)}
+.file .scr::after{content:"";position:absolute;inset:0;border-radius:10px;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .3s}
+.file .play{position:absolute;left:12px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(7,7,7,.65);display:grid;place-items:center}
+.file b{display:block;margin:12px 4px 2px;font:500 15px var(--mono);color:var(--green);transition:color .3s}
+.file small{display:block;margin:0 4px;font:400 12px var(--mono);color:#9a9a9a}
+.file:hover,.file:focus-visible{transform:translateY(-6px);background:#4a4a4a}
+.file:hover .scr div,.file:focus-visible .scr div{transform:scale(1.06)}
+.file:hover .scr::after,.file:focus-visible .scr::after{box-shadow:inset 0 0 0 2px var(--green)}
+.file:hover b,.file:focus-visible b{color:#B9E3BB}
+.demo{padding:0 clamp(14px,3vw,32px) 40px;text-align:center;font:400 12px var(--mono);color:#5d655e}
+/* contenu : carrousel circulaire 3D */
+#room{display:flex;flex-direction:column;overflow:hidden}
+.carousel{position:relative;flex:0 1 auto;height:min(66vh,110vw);margin-top:auto;min-height:0;perspective:900px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.carousel:active{cursor:grabbing}
+.ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.card{--cw:min(80vw,760px);position:absolute;width:var(--cw);aspect-ratio:16/9;left:calc(var(--cw)/-2);top:calc(var(--cw)*-9/32);border-radius:16px;overflow:hidden;background:#2b2b2b;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 0 0 1px rgba(128,175,130,.3)}
+.ring.sq .card{--cw:min(72vw,520px);aspect-ratio:1/1;top:calc(var(--cw)/-2)}
+.card .media{position:absolute;inset:0 -14%;will-change:transform}
+.card.pic .media{inset:0;background-size:contain!important;background-repeat:no-repeat!important}
+.ringfloat{position:absolute;inset:0;transform-style:preserve-3d;animation:bob 6s ease-in-out infinite}
+.card{transition:box-shadow .5s var(--ease)}
+.ring.intro .card{animation:cardIn .9s var(--ease) both;animation-delay:calc(var(--i)*70ms + 80ms)}
+@keyframes cardIn{from{opacity:0}}
+.ring.tall .card{--cw:min(64vw,400px,calc((100dvh - 270px) * .5625));left:calc(var(--cw)/-2)}
+#room:has(.ring.tall) .carousel{height:min(72vh,122vw)}
+#room:has(.seg:not([hidden])) .carousel{height:min(62vh,112vw)}
+#room:has(.seg:not([hidden])) .ring.tall .card{--cw:min(56vw,400px,calc((100dvh - 340px) * .5625))}
+#room:has(.ring.tall) .detail{padding-bottom:10px;min-height:0}
+#room:has(.ring.tall) .detail b{font-size:17px}
+#room:has(.ring.tall) .detail span,#room:has(.ring.tall) .detail i{font-size:12px;margin-top:2px}
+#room:has(.ring.tall) .detail em{font-size:11px;margin-top:3px}
+.strip{position:absolute;top:0;bottom:0;left:10.9%;right:10.9%;background-size:800% 100%;background-repeat:no-repeat;animation:flip 2s steps(8,jump-none) infinite,jit 3.3s steps(1) infinite;animation-delay:calc(var(--i)*-0.37s),calc(var(--i)*-0.9s)}
+@keyframes flip{from{background-position:0% 0}to{background-position:100% 0}}
+@keyframes jit{0%,100%{transform:none;filter:none}37%{transform:translate(2px,-1px);filter:brightness(1.3)}39%{transform:none;filter:none}71%{transform:translateY(3px);filter:brightness(.75) contrast(1.25)}73%{transform:none;filter:none}}
+.card .vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;z-index:1}
+.card .play{z-index:2;transition:opacity .3s}
+.card.playing .play{opacity:0}
+.card.playing.muted .play{opacity:1}
+.card .shade{position:absolute;inset:0;background:#070707;pointer-events:none}
+.card .play{position:absolute;left:14px;bottom:12px;width:40px;height:40px;border-radius:50%;background:rgba(7,7,7,.65);display:grid;place-items:center}
+.card.front{box-shadow:0 0 0 1px rgba(128,175,130,.7),0 30px 60px rgba(0,0,0,.7)}
+.detail{flex:none;text-align:center;padding:0 20px 22px;min-height:96px;margin-bottom:auto}
+.detail b{display:block;font:500 clamp(20px,3vw,30px)/1.25 var(--mono);color:#B9E3BB;overflow-wrap:anywhere}
+.detail span{display:block;margin-top:4px;font:400 14px var(--mono);color:#9a9a9a}
+.detail i{display:block;margin-top:4px;font:500 13px var(--mono);font-style:normal;color:#80AF82}
+.detail i:empty{display:none}
+.detail small{display:block;margin-top:3px;font:400 12px var(--mono);letter-spacing:.04em;color:#8a948b}
+.detail small:empty{display:none}
+.detail.swap i{animation:dIn .6s .1s var(--ease) both}
+.detail em{display:block;margin-top:6px;font:500 13px var(--mono);font-style:normal;color:#6d8a6e}
+.detail.swap b{animation:dIn .6s var(--ease) both}
+.detail.swap span{animation:dIn .6s .07s var(--ease) both}
+.detail.swap em{animation:dIn .6s .14s var(--ease) both}
+@keyframes dIn{from{opacity:0;transform:translateY(12px);filter:blur(6px)}}
+@media (max-width:700px){.demo{padding-bottom:8px}.drive{order:3;top:auto;bottom:0;border-radius:22px 22px 0 0;border-bottom:0;border-top:8px solid #7c7c7c;box-shadow:0 -18px 40px rgba(0,0,0,.6);padding-bottom:max(14px,env(safe-area-inset-bottom))}.grille{margin:-14px calc(-1*clamp(14px,3vw,32px)) calc(-1*max(14px,env(safe-area-inset-bottom))) 0;border-radius:0 22px 0 0}.label{flex-direction:column;gap:2px;padding:10px 14px;min-height:0}.files.img{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.files.img .file{padding:7px 7px 10px;border-radius:14px}.files.img .file b{font-size:13px}}
+</style>
+<section id="room" class="off" aria-label="Contenu">
+<header class="drive"><img class="brand" src="electronics.png" alt="" aria-hidden="true"><button class="back" id="back" type="button" aria-label="Éjecter et revenir aux disquettes"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M9 2l7 8H2z"/><rect x="2" y="13" width="14" height="3" rx="1"/></svg>EJECT</button><div class="label"><h2 id="roomTitle"></h2><span id="roomCount"></span></div><span class="grille" aria-hidden="true"></span></header>
+<div class="seg" id="tabs" role="tablist" hidden><i></i><button type="button" role="tab" data-s="photo">PHOTO</button><button type="button" role="tab" data-s="graph">GRAPHISME</button></div>
+<div class="carousel" id="carousel"><div class="ringfloat"><div class="ring" id="ring"></div></div></div>
+<div class="detail" id="detail"><b id="dTitle"></b><span id="dMeta"></span><i id="dRole"></i><small id="dCam"></small><em id="dCount"></em></div>
+<p class="demo">contenu d'exemple, à remplacer par tes projets</p>
+</section>
+
+
+<style>
+.dust{position:fixed;inset:-8%;z-index:50;pointer-events:none;background:url(dust-a.webp) center/cover;opacity:.85;animation:dust .9s steps(1) infinite}
+@keyframes dust{0%{transform:translate(0,0)}17%{transform:translate(-2%,1%) rotate(180deg)}34%{transform:translate(1%,-2%) scaleX(-1)}51%{transform:translate(-1%,2%) scaleY(-1)}68%{transform:translate(2%,0) rotate(180deg) scaleX(-1)}85%{transform:translate(0,-1%)}}
+.obj>.grain{background:url(dust-a.webp) 0 0/400px auto;transform:translateZ(1.5px);pointer-events:none;opacity:1;animation:grain .9s steps(1) infinite}
+@keyframes grain{0%{background-position:0 0}17%{background-position:-140px 90px}34%{background-position:60px -210px}51%{background-position:-260px -40px}68%{background-position:180px 150px}85%{background-position:-60px 260px}}
+</style>
+<div class="dust" id="dust" aria-hidden="true"></div>
+<script>
+{
+const NAME = ['VIVARES', 'YONEL'];
+// Remplace "previews" par les liens de tes miniatures (Cloudinary, Vimeo...) quand tu les auras.
+const DISKS = [
+  {id: 'video', label: 'VIDEO', soft: ['Premiere Pro', 'After Effects'], tag: 'Des formats courts que je réalise et monte, plan par plan, selon ma vision.', hues: ['#2b4a3a', '#6b2a2a', '#1d3d52', '#4f5a2a'], previews: ['media/v-ditl-poster.webp', 'media/v-snug-poster.webp', 'media/v-promo-poster.webp', 'media/v-sunbeam-poster.webp', 'media/v-tendo-poster.webp', 'media/v-memories-poster.webp', 'media/v-amsterdam-poster.webp', 'media/v-alpha-poster.webp', 'media/v-gagny-poster.webp', 'media/v-da002-poster.webp']},
+  {id: 'projet', label: 'MOTION DESIGN', soft: ['After Effects', 'Illustrator', 'Premiere Pro', 'Maya', 'Blender', 'Photoshop'], tag: 'Motion design sur mesure : un univers unique pour chaque projet.', hues: ['#3a5a3c', '#5a2a3a', '#2a3a5a', '#5a4a2a'], previews: ['media/annonces-poster.webp', 'media/konoha-poster.webp', 'media/magnum-poster.webp', 'media/ambre-poster.webp', 'media/rvn-poster.webp', 'media/matinikdispo-poster.webp', 'media/teaserv3-poster.webp', 'media/dispofinal-poster.webp', 'media/karayib-poster.webp', 'media/ayen-poster.webp', 'media/menelik-poster.webp', 'media/restefort-poster.webp', 'media/tracklist-poster.webp']},
+  {id: 'image', label: 'IMAGE', soft: ['Lightroom', 'Illustrator', 'Photoshop'], tag: 'Graphisme et photographie : ce que capte mon troisième œil.', hues: ['#5a3d2a', '#2a4f4a', '#6a5a3a', '#3a2a4a'], previews: ['media/i-live1.webp', 'media/i-modi.webp', 'media/i-live2.webp', 'media/i-matinik-cover.webp', 'media/i-live3.webp', 'media/i-karayib-cover.webp', 'media/i-live4.webp', 'media/i-karayib-story.webp']},
+];
+
+// Contenu d'exemple : remplacé plus tard par tes vrais projets (titre, année, rôle, média)
+const ITEMS = {
+  // vraies vidéos (dossier Google Drive Portfolio/Video), extraits de 20 s, du plus ancien au plus récent
+  video: [
+    ['DITL', '2021', 'Format court', {src: 'media/v-ditl', w: 640, h: 360, dur: 20, role: 'Réalisation · Cadrage · Montage', cam: 'Nikon D3300'}],
+    ['SNUG', '2023', 'Format court', {src: 'media/v-snug', w: 640, h: 360, dur: 20, role: 'Réalisation · Cadrage · Montage', cam: 'Lumix S5'}],
+    ['PROMO_RVN', '2023', 'Format court', {src: 'media/v-promo', w: 640, h: 360, dur: 20, role: 'Réalisation · Cadrage · Montage', cam: 'Lumix S5'}],
+    ['SUNBEAM', '2024', 'Format court', {src: 'media/v-sunbeam', w: 640, h: 360, dur: 20, role: 'Réalisation · Cadrage · Montage', cam: 'Lumix S5'}],
+    ['TENDO', '2025', 'Format court', {src: 'media/v-tendo', w: 640, h: 360, dur: 20, role: 'Réalisation · Cadrage · Montage', cam: 'Lumix S5'}],
+    ['MEMORIES', '2025', 'Format court', {src: 'media/v-memories', w: 640, h: 360, dur: 20, role: 'Réalisation · Cadrage · Montage', cam: 'Lumix S5'}],
+    ['AMSTERDAM', '2025', 'Format court', {src: 'media/v-amsterdam', w: 640, h: 360, dur: 20, role: 'Réalisation · Cadrage · Montage', cam: 'Lumix S5'}],
+    ['ALPHA_NOISY', '2025', 'Format court', {src: 'media/v-alpha', w: 640, h: 360, dur: 20, role: 'Réalisation · Cadrage · Montage', cam: 'Lumix S5'}],
+    ['GAGNY_EP2', '2025', 'Format court', {src: 'media/v-gagny', w: 640, h: 360, dur: 20, role: 'Réalisation · Cadrage · Montage', cam: 'Lumix S5'}],
+    ['DA002', '2025', 'Format court', {src: 'media/v-da002', w: 640, h: 360, dur: 20, role: 'Réalisation · Cadrage · Montage', cam: 'Lumix S5'}],
+  ],
+  // IMAGE : deux sections, PHOTO et GRAPHISME (du plus ancien au plus récent)
+  image: [
+    ['LIVE_01', '2022', 'Photo de scène', {img: 'media/i-live1.webp', w: 898, h: 1600, sect: 'photo', role: 'Photographie'}],
+    ['LIVE_02', '2022', 'Photo de scène', {img: 'media/i-live2.webp', w: 898, h: 1600, sect: 'photo', role: 'Photographie'}],
+    ['LIVE_03', '2022', 'Photo de scène', {img: 'media/i-live3.webp', w: 898, h: 1600, sect: 'photo', role: 'Photographie'}],
+    ['LIVE_04', '2022', 'Photo de scène', {img: 'media/i-live4.webp', w: 898, h: 1600, sect: 'photo', role: 'Photographie'}],
+    ['MODI', '2023', 'Visuel', {img: 'media/i-modi.webp', w: 900, h: 1600, sect: 'graph', role: 'Graphisme'}],
+    ['MATINIK', '2023', 'Pochette', {img: 'media/i-matinik-cover.webp', w: 1600, h: 1600, sect: 'graph', role: 'Graphisme'}],
+    ['KARAYIB', '2025', 'Pochette', {img: 'media/i-karayib-cover.webp', w: 1600, h: 1600, sect: 'graph', role: 'Graphisme'}],
+    ['KARAYIB', '2025', 'Visuel 9:16', {img: 'media/i-karayib-story.webp', w: 900, h: 1600, sect: 'graph', role: 'Graphisme'}],
+  ],
+  // vrais projets (dossier Google Drive Portfolio/Projet), du plus ancien au plus récent : [titre, année, type, média]
+  projet: [
+    ['TLS', '2021', 'Annonce', {src: 'media/annonces', w: 360, h: 450, dur: 20}],
+    ['KONOHA_2', '2022', 'Annonce', {src: 'media/konoha', w: 360, h: 640, dur: 15}],
+    ['MAGNUM', '2022', 'Annonce', {src: 'media/magnum', w: 360, h: 640, dur: 15}],
+    ['AMBRE', '2023', 'Teaser', {src: 'media/ambre', w: 360, h: 640, dur: 20}],
+    ['MATINIK', '2023', 'Teaser', {src: 'media/rvn', w: 360, h: 640, dur: 26}],
+    ['MATINIK', '2023', 'Dispo', {src: 'media/matinikdispo', w: 360, h: 640, dur: 15}],
+    ['WINTER_LOVE', '2024', 'Teaser', {src: 'media/teaserv3', w: 360, h: 640, dur: 22}],
+    ['WINTER_LOVE', '2024', 'Dispo', {src: 'media/dispofinal', w: 360, h: 640, dur: 23}],
+    ['KARAYIB', '2025', 'Teaser', {src: 'media/karayib', w: 360, h: 640, dur: 15}],
+    ['AYEN PA KA FET POU AYEN', '2025', 'Annonce', {src: 'media/ayen', w: 360, h: 640, dur: 16}],
+    ['MENELIK', '2026', 'Dispo', {src: 'media/menelik', w: 360, h: 640, dur: 19}],
+    ['LA_MENTALE', '2026', 'Reste fort', {src: 'media/restefort', w: 360, h: 640, dur: 15}],
+    ['SENBYOZ', '2026', 'Tracklist', {src: 'media/tracklist', w: 360, h: 640, dur: 20}],
+  ],
+};
+const $ = (s) => document.querySelector(s);
+
+// Retour haptique : vibration sur Android ; sur iPhone (iOS 18+), astuce du petit interrupteur caché
+const hapticSwitch = document.createElement('label');
+hapticSwitch.setAttribute('aria-hidden', 'true');
+hapticSwitch.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;pointer-events:none';
+hapticSwitch.innerHTML = '<input type="checkbox" switch tabindex="-1">';
+document.body.appendChild(hapticSwitch);
+function haptic() {
+  try { if (navigator.vibrate && navigator.vibrate(10)) return; } catch (e) {}
+  try { hapticSwitch.click(); } catch (e) {}
+}
+// Surbrillance + haptique sur tous les boutons
+document.addEventListener('pointerdown', (e) => {
+  const b = e.target.closest('button, .hint');
+  if (!b || b.classList.contains('disk')) return;
+  b.classList.add('lit');
+  haptic();
+  setTimeout(() => b.classList.remove('lit'), 260);
+}, {passive: true});
+const track = $('#track'), room = $('#room');
+
+// Lettres du nom : <i> bouge au scroll, <b> fait l'animation d'arrivée
+$('#intro h1').innerHTML = NAME.map((w, k) =>
+  `<span data-w="${w}">` + [...w].map((c, i) => `<i><b style="animation-delay:${k * 0.18 + i * 0.045}s">${c}</b></i>`).join('') + '</span>'
+).join('');
+const words = [...document.querySelectorAll('#intro h1 > span')];
+const stacked = matchMedia('(max-width:700px)');
+// petite disquette aperçue au loin quand les deux mots s'entrouvrent
+
+// Stickers des logiciels, collés "à la main" sur la zone grise de la disquette
+const STK = [
+  {bg: '#80AF82', fg: '#16241a', shape: '999px'}, {bg: '#AA5252', fg: '#fbe9e9', shape: '6px'},
+  {bg: '#2b2b2b', fg: '#B9E3BB', shape: '4px'}, {bg: '#E9E2CF', fg: '#2b2b2b', shape: '999px'},
+  {bg: '#0E383A', fg: '#CFE3CF', shape: '8px'}, {bg: '#D9C27A', fg: '#2b2217', shape: '3px'},
+];
+const SPOTS = {
+  2: [[8, 62, -8], [20, 78, 6]],
+  3: [[6, 58, -7], [22, 71, 5], [9, 84, -3]],
+  6: [[5, 52, -6], [9, 63, 4], [46, 61, 9], [4, 74, -4], [41, 85, -8], [7, 86, 5]],
+};
+function stickers(d, k) {
+  const spots = SPOTS[d.soft.length] || SPOTS[6];
+  return `<span class="stickers${d.soft.length > 4 ? ' many' : ''}" aria-hidden="true">` + d.soft.map((name, i) => {
+    const c = STK[(i + k * 2) % STK.length], [x, y, r] = spots[i];
+    return `<i class="stk" style="left:${x}%;top:${y}%;--r:${r}deg;background:${c.bg};color:${c.fg};border-radius:${c.shape}">${name}</i>`;
+  }).join('') + `</span>`;
+}
+function disk(d, k) {
+  // nouveau design (maquette de Yonel) : coque sombre, rebord clair, corps gris en creux, écran noir, grille, « Electronics »
+  // grille : 17 barres de 4 px tous les 9 px, du bord de la zone sombre jusqu'au bord de la coque ; partie droite avec un filet clair
+  const grille = Array.from({length: 17}, (_, i) => { const y = 157 + i * 9;
+    return `<rect x="258" y="${y}" width="56" height="4" fill="#272727"/><rect x="259" y="${y + 1}" width="55" height="2" fill="#1e1e1e"/><rect x="287" y="${y + 1}" width="27" height="1" fill="#282828"/><rect x="287" y="${y + 2}" width="27" height="1" fill="#474747"/>`; }).join('');
+  const depth = 30, n = 15;
+  const edges = Array.from({length: n}, (_, i) => {
+    const v = Math.round(52 - i / (n - 1) * 30);
+    return `<span class="edge" style="--z:${-(i + 1) * depth / n}px;--c:rgb(${v},${v},${v})"></span>`;
+  }).reverse().join('');
+  // contour en L relevé sur la maquette : rebord (a=8) puis corps (a=17)
+  const Lp = (a, b, yT, xN, yB, R, rc, k) => `M${a + R} ${a}H${b - R}Q${b} ${a} ${b} ${a + R}V${yT - rc}Q${b} ${yT} ${b - rc} ${yT}H${xN + k}Q${xN} ${yT} ${xN} ${yT + k}V${yB - R}Q${xN} ${yB} ${xN - R} ${yB}H${a + R}Q${a} ${yB} ${a} ${yB - R}V${a + R}Q${a} ${a} ${a + R} ${a}Z`;
+  const RIM = Lp(8, 304, 145, 203, 347, 33, 22, 60), B = Lp(17, 295, 132, 189, 338, 25, 15, 62);
+  const id = 'dk' + k;
+  return `<div class="rise"><button class="disk" type="button" data-id="${d.id}" aria-label="Ouvrir ${d.label}">
+<span class="halo"></span><span class="shadow"></span><span class="float" style="--d:${-k * 1.7}s"><span class="obj">${edges}<span class="face">
+<svg viewBox="0 0 312 356" aria-hidden="true">
+<defs><linearGradient id="${id}o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#363636"/><stop offset="1" stop-color="#303030"/></linearGradient>
+<clipPath id="${id}c"><path d="${B}"/></clipPath><filter id="${id}b" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3"/></filter>
+<filter id="${id}s" x="-10%" y="-20%" width="120%" height="150%"><feGaussianBlur stdDeviation="1.6"/></filter></defs>
+<rect width="312" height="356" rx="40" fill="url(#${id}o)"/>
+<rect x="1" y="1" width="310" height="354" rx="39" fill="none" stroke="#3d3d3d" stroke-width="2"/>
+<rect x="50" y="0.6" width="30" height="1.2" rx=".6" fill="#585858"/>
+<rect x="8" y="8" width="296" height="340" rx="33" fill="#414141"/>
+<path d="${RIM}" fill="#777"/>
+<path d="${B}" fill="#8e8e8e"/>
+<g clip-path="url(#${id}c)"><path d="${B}" fill="none" stroke="#7a7a7a" stroke-width="9" filter="url(#${id}b)"/><path d="${B}" fill="none" stroke="#6a6a6a" stroke-width="14" transform="translate(0 -6)" filter="url(#${id}b)" opacity=".7"/></g>
+<path d="M57 18.6H255" stroke="#9c9c9c" stroke-width="1" opacity=".7"/>
+${grille}
+<text x="249" y="332" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="11" fill="#5c5c5c">Electronics</text>
+<rect x="92" y="351.5" width="133" height="4.5" rx="2" fill="#232323"/>
+<g class="slide"><rect x="32" y="30" width="248" height="92" rx="13" fill="#000" opacity=".5" filter="url(#${id}s)"/><rect class="scr" x="32" y="28" width="248" height="92" rx="12"/>
+${d.label.includes(' ')
+  ? `<text class="lbl" x="156" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="500" font-size="40">${d.label.split(' ').map((w, i) => `<tspan x="156" y="${i ? 106 : 68}">${w}</tspan>`).join('')}</text>`
+  : `<text class="lbl" x="156" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="500" font-size="62">${d.label}</text>`}</g>
+<circle cx="43" cy="146" r="11" fill="#2c2c2c"/><circle cx="43" cy="173" r="11" fill="#2c2c2c"/>
+</svg></span><span class="grain"></span>${stickers(d, k)}<span class="dim"></span></span></span></button></div>`;
+}
+
+// Fond flou de chaque disquette : une seule image déjà floutée (préparée à l'avance) qui tourne.
+// Rien à calculer au moment où elle apparaît : pas de flou en direct, pas de 36 vignettes à dessiner.
+const BG = (id) => `media/bg-${id}.webp`;
+function layer(d) {
+  return `<div class="layer" data-for="${d.id}"><div class="spin" style="background-image:url('${BG(d.id)}')"></div></div>`;
+}
+// on charge et décode les fonds dès l'ouverture du site
+DISKS.forEach((d) => { const im = new Image(); im.src = BG(d.id); im.decode && im.decode().catch(() => {}); });
+
+$('#disks').innerHTML = DISKS.map(disk).join('');
+$('#bg').innerHTML = DISKS.map(layer).join('');
+const disksEl = $('#disks');
+const rises = [...document.querySelectorAll('.rise')];
+const tagEl = $('#tag');
+const bgEl = $('#bg'), layers = [...document.querySelectorAll('.layer')];
+
+// ---------- Survol des disquettes ----------
+let hover = function (id) {
+  document.querySelectorAll('.disk').forEach((el) => el.classList.toggle('hot', el.dataset.id === id));
+  document.querySelectorAll('.layer').forEach((el) => el.classList.toggle('on', el.dataset.for === id));
+  disksEl.classList.toggle('peek', !!id);
+  $('#cap').style.opacity = id ? 0 : '';
+}
+document.querySelectorAll('.disk').forEach((el) => {
+  el.addEventListener('pointerenter', () => hover(el.dataset.id));
+  el.addEventListener('focus', () => hover(el.dataset.id));
+  el.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+    el.style.setProperty('--ry', (x * 18).toFixed(1) + 'deg');
+    el.style.setProperty('--rx', (-y * 18).toFixed(1) + 'deg');
+  });
+  el.addEventListener('pointerleave', () => { el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); });
+  el.addEventListener('click', (e) => {
+    if (Date.now() - dragEnd < 80) return;
+    if (!el.classList.contains('hot') && (mobile.matches || e.pointerType === 'touch')) {
+      if (mobile.matches) centerOn(el.dataset.id); else hover(el.dataset.id);
+      return;
+    }
+    unlockVideo(el.dataset.id);
+    open(el.dataset.id);
+  });
+});
+disksEl.addEventListener('pointerleave', () => { if (!mobile.matches) hover(null); });
+
+// ---------- Smartphone : carrousel, la disquette au centre est "survolée" automatiquement ----------
+const mobile = matchMedia('(max-width:700px)');
+const dotsEl = $('#dots');
+dotsEl.innerHTML = DISKS.map((d) => `<button type="button" data-id="${d.id}" aria-label="${d.label}"></button>`).join('');
+dotsEl.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) centerOn(b.dataset.id); });
+function centerOn(id, instant) {
+  const el = document.querySelector(`.disk[data-id="${id}"]`).parentElement;
+  disksEl.scrollTo({left: el.offsetLeft - (disksEl.clientWidth - el.offsetWidth) / 2, behavior: instant ? 'instant' : 'smooth'});
+}
+function centerDisk() {
+  const r = disksEl.getBoundingClientRect(), cx = r.left + r.width / 2;
+  let best = null;
+  rises.forEach((el) => {
+    const b = el.getBoundingClientRect(), d = Math.abs(b.left + b.width / 2 - cx);
+    if (!best || d < best.d) best = {d, id: el.firstElementChild.dataset.id};
+  });
+  return best.id;
+}
+// Glisser à la souris (utile sur ordinateur quand la fenêtre est étroite)
+let drag = null, dragEnd = 0;
+disksEl.addEventListener('pointerdown', (e) => {
+  if (!mobile.matches || e.pointerType !== 'mouse') return;
+  drag = {x: e.clientX, left: disksEl.scrollLeft, moved: false};
+  disksEl.style.scrollSnapType = 'none';
+});
+addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x;
+  if (Math.abs(dx) > 5) drag.moved = true;
+  disksEl.scrollLeft = drag.left - dx;
+});
+addEventListener('pointerup', () => {
+  if (!drag) return;
+  const moved = drag.moved; drag = null;
+  disksEl.style.scrollSnapType = '';
+  if (moved) { centerOn(centerDisk()); dragEnd = Date.now(); }
+});
+// Effet "coverflow" léger : les disquettes pivotent et reculent selon leur distance au centre, en suivant le doigt
+// pose d'une disquette selon sa distance au centre ; k = 0..1 permet de l'atteindre en douceur pendant l'arrivée
+function cfPose(el, k = 1) {
+  const w = el.offsetWidth, cx = disksEl.clientWidth / 2;
+  const mid = el.offsetLeft - disksEl.scrollLeft + w / 2;
+  const off = Math.max(-1.5, Math.min(1.5, (mid - cx) / (w * 1.15))) * k;
+  const a = Math.min(1, Math.abs(off));
+  return {t: `translateZ(${-a * 60}px) rotateY(${-off * 30}deg) scale(${1 - a * 0.1})`, o: 1 - a * 0.3};
+}
+function coverflow() {
+  rises.forEach((el) => { const c = cfPose(el); el.style.transform = c.t; el.style.opacity = c.o; });
+}
+let cfRaf = 0;
+disksEl.addEventListener('scroll', () => {
+  if (!mobile.matches || !ready || cfRaf) return;
+  cfRaf = requestAnimationFrame(() => {
+    cfRaf = 0;
+    coverflow();
+    const id = centerDisk();
+    if (id !== lastHot) {
+      hover(id);
+      haptic();
+    }
+  });
+}, {passive: true});
+
+let lastHot = null;
+const baseHover = hover;
+hover = (id) => {
+  baseHover(id);
+  lastHot = id;
+  if (id) memo = id;
+  dotsEl.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.id === id));
+  // petit message propre à chaque disquette
+  const tg = $('#tag'), d = DISKS.find((x) => x.id === id);
+  const txt = d ? d.tag : '';
+  if (tg.textContent !== txt) { tg.textContent = txt; tg.classList.remove('swap'); void tg.offsetWidth; if (txt) tg.classList.add('swap'); }
+};
+
+// ---------- Transition au scroll : on traverse le nom, les disquettes arrivent du fond ----------
+const clamp = (v) => Math.max(0, Math.min(1, v));
+const seg = (p, a, b) => clamp((p - a) / (b - a));
+const outCubic = (t) => 1 - (1 - t) ** 3;
+const outBack = (t) => { const c = 1.5; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2; };
+const inOut = (t) => t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+
+const dustEl = $('#dust'), reelEl = $('#reel');
+const sub = $('#sub'), flag = $('#flag'), hint = $('#hint'), cap = $('#cap'), sample = $('#sample');
+const h1El = $('#intro h1'), ahint = $('#ahint'), menuEl = $('#menu'), aboutEl = $('#about'), abIn = $('#abIn');
+// Trois arrêts : accueil, disquettes, À propos
+function stops() {
+  const M = track.offsetHeight - innerHeight, A = document.documentElement.scrollHeight - innerHeight;
+  return [0, M, Math.max(M, A)];
+}
+function aboutProgress() { const [, M, A] = stops(); return A - M > 1 ? clamp((scrollY - M) / (A - M)) : 0; }
+const abFocus = () => { const a = document.activeElement; return !!a && aboutEl.contains(a) && /INPUT|TEXTAREA/.test(a.tagName); };
+let qT = 0, qC = 0, away = false;
+// Les disquettes repartent dans la profondeur, la page À propos arrive
+function renderAbout(q) {
+  const e = inOut(q), r = outCubic(seg(q, 0.3, 1));
+  disksEl.style.transform = q > 0 ? `translate3d(0, ${-e * 12}vh, 0) scale(${1 - e * 0.62})` : '';
+  disksEl.style.opacity = q > 0 ? 1 - seg(q, 0, 0.6) : '';
+  aboutEl.style.visibility = q > 0.01 ? 'visible' : 'hidden';
+  aboutEl.style.opacity = seg(q, 0.3, 1);
+  abIn.style.transform = q < 1 ? `translateY(${(1 - r) * 70}px) scale(${0.94 + r * 0.06})` : '';
+  aboutEl.classList.toggle('on', q > 0.9);
+  const a = q > 0.02;
+  if (a !== away) {
+    away = a;
+    menuEl.classList.toggle('away', a);
+    if (a) { if (!mobile.matches) hover(null); }
+    else if (ready && mobile.matches) { const c = centerDisk(); if (c !== lastHot) hover(c); }
+  }
+}
+let target = 0, cur = 0, raf = 0, ready = false;
+// la disquette au centre arrive en premier (sur téléphone : celle qu'on regardait en dernier)
+let memo = 'projet', resetT = 0;
+function arrivalOrder() {
+  const ci = mobile.matches ? Math.max(0, rises.findIndex((el) => el.firstElementChild.dataset.id === memo)) : 1;
+  return {ci, order: [ci, ...[0, 1, 2].filter((i) => i !== ci).sort((a, b) => Math.abs(a - ci) - Math.abs(b - ci))]};
+}
+
+function progress() {
+  const max = track.offsetHeight - innerHeight;
+  return clamp(scrollY / max);
+}
+
+function render(p) {
+  // 1. On traverse le nom : les deux mots s'écartent et grossissent comme si la caméra passait entre eux
+  const a = inOut(seg(p, 0, 0.5));
+  words.forEach((el, i) => {
+    const side = i === 0 ? -1 : 1;
+    // var(--peek) : les mots s'entrouvrent (côte à côte sur ordinateur, l'un au-dessus de l'autre sur téléphone)
+    el.style.transform = stacked.matches
+      ? `translate(${side * a * 70}vw, calc(${side} * var(--peek))) scale(${1 + a * 3})`
+      : `translateX(calc(${side * a * 70}vw + ${side} * var(--peek))) scale(${1 + a * 3})`;
+    el.style.opacity = 1 - seg(p, 0.25, 0.5);
+  });
+  // Sous-titre et drapeau ne bougent pas : ils s'effacent simplement
+  const f = 1 - seg(p, 0.05, 0.25);
+  sub.style.opacity = flag.style.opacity = f < 1 ? f : '';
+  hint.style.visibility = p > 0.02 ? 'hidden' : '';
+  reelEl.style.opacity = (0.26 * (1 - seg(p, 0, 0.35))).toFixed(3);
+  reelEl.style.visibility = p > 0.35 ? 'hidden' : '';
+  h1El.classList.toggle('moving', p > 0.002);
+  dustEl.style.opacity = (1 - seg(p, 0.05, 0.4)) * 0.85;
+  dustEl.style.visibility = p > 0.4 ? 'hidden' : '';
+
+  // De retour sur l'accueil (disquettes invisibles), on replace le carrousel sur IMAGE en coulisses
+  // Revenu sur l'accueil (disquettes invisibles, mouvement terminé) : on prépare PROJET au centre, en coulisses
+  if (p === 0 && memo !== 'projet' && !resetT) resetT = setTimeout(() => {
+    resetT = 0;
+    if (cur !== 0 || memo === 'projet') return;
+    memo = 'projet';
+    if (mobile.matches) { centerOn('projet', true); hover('projet'); }
+  }, 150);
+  // 2. Les disquettes arrivent du fond en tournant sur elles-mêmes
+  const {ci, order} = arrivalOrder();
+  order.forEach((i, k) => {
+    const el = rises[i];
+    const t = seg(p, 0.22 + k * 0.1, 0.72 + k * 0.1);
+    const e = outBack(t), c = outCubic(t);
+    const side = Math.max(-1, Math.min(1, i - ci));
+    const cf = mobile.matches ? cfPose(el, c) : null;   // sur téléphone, la pose du carrousel est atteinte pendant le vol : pas de saut à la fin
+    el.style.transform = `translate3d(${(1 - c) * side * -40}vw, ${(1 - c) * -6}vh, ${(1 - c) * -1800}px) rotateY(${(1 - e) * (180 + side * 60)}deg) rotateZ(${(1 - c) * side * 20}deg)` + (cf ? ' ' + cf.t : '');
+    el.style.opacity = (t > 0 ? Math.min(1, t * 2.5) : 0) * (cf ? cf.o : 1);
+  });
+
+  const z = seg(p, 0.85, 1);
+  cap.style.opacity = disksEl.classList.contains('peek') ? 0 : z;
+  sample.style.opacity = z;
+  ahint.style.opacity = z;
+  ahint.style.pointerEvents = z > 0.5 ? '' : 'none';
+  // le fond de la disquette du centre monte en même temps qu'elle arrive (téléphone), au lieu d'apparaître après
+  if (mobile.matches && !ready) {
+    const v = (seg(p, 0.4, 0.9) * 0.8).toFixed(3);
+    bgEl.classList.add('arrive');
+    layers.forEach((el) => { el.style.opacity = el.dataset.for === memo ? v : 0; });
+  }
+  const done = p > 0.9;
+  if (done !== ready) {
+    ready = done;
+    disksEl.classList.toggle('wait', !done);
+    // Sur téléphone, la disquette du centre est « active » en permanence (préparée dès l'accueil, quand elle est
+    // invisible) : rien ne change d'un coup à l'arrivée, donc ni gel ni saut.
+    if (!done) { if (!mobile.matches) hover(null); }
+    else if (mobile.matches) {
+      const c = centerDisk();
+      if (c !== lastHot) hover(c);
+      // le fond est déjà à sa valeur finale : on rend la main aux classes sans changement visible
+      layers.forEach((el) => { el.style.opacity = ''; });
+      requestAnimationFrame(() => bgEl.classList.remove('arrive'));
+    }
+  }
+  dotsEl.style.opacity = z;
+  tagEl.style.opacity = z;
+}
+
+function tick() {
+  cur += (target - cur) * 0.28;
+  if (Math.abs(target - cur) < 0.0005) cur = target;
+  qC += (qT - qC) * 0.2;
+  if (Math.abs(qT - qC) < 0.0005) qC = qT;
+  render(cur);
+  renderAbout(qC);
+  raf = cur !== target || qC !== qT ? requestAnimationFrame(tick) : 0;
+}
+// Pendant la saisie dans le formulaire, le clavier du téléphone peut faire bouger la page : on reste sur À propos
+function kick() { if (glideRaf) return; const f = abFocus(); target = f ? 1 : progress(); qT = f ? 1 : aboutProgress(); if (!raf) raf = requestAnimationFrame(tick); }
+addEventListener('scroll', kick, {passive: true});
+addEventListener('resize', () => { render(cur); renderAbout(qC); });
+
+// Si on lâche le scroll au milieu, on termine le mouvement tout seul
+// Molette ou doigt : l'animation se termine seule. Barre de scroll : elle suit exactement la barre.
+let idle, lastY = scrollY, dir = 1, lastWheel = 0, touching = false;
+addEventListener('wheel', () => { lastWheel = Date.now(); }, {passive: true});
+addEventListener('touchstart', () => { touching = true; lastWheel = Date.now(); }, {passive: true});
+addEventListener('touchend', () => { touching = false; lastWheel = Date.now(); }, {passive: true});
+addEventListener('scroll', () => {
+  if (scrollY !== lastY) dir = scrollY > lastY ? 1 : -1;
+  lastY = scrollY;
+  clearTimeout(idle);
+  idle = setTimeout(() => {
+    if (glideRaf || window.__noSnap || touching || Date.now() - lastWheel > 600 || !room.classList.contains('off')) return;
+    if (abFocus()) return;
+    const [, M, A] = stops(), y = scrollY, d = (A - M) * 0.04;
+    if (y > M * 0.04 && y < M * 0.96) scrollTo({top: dir > 0 ? M : 0, behavior: 'smooth'});
+    else if (y > M + d && y < A - d) scrollTo({top: dir > 0 ? A : M, behavior: 'smooth'});
+  }, 140);
+}, {passive: true});
+
+// ---------- Un seul geste suffit : molette ou doigt lancent toute la transition d'un coup ----------
+// (la barre de scroll, elle, continue de piloter l'animation à la main)
+let glideRaf = 0, gLock = false, lastWheelT = 0;
+const touchUI = matchMedia('(pointer: coarse)').matches;
+const pOf = (y) => { const [, M] = stops(); return M > 0 ? clamp(y / M) : 0; };
+const qOf = (y) => { const [, M, A] = stops(); return A - M > 1 ? clamp((y - M) / (A - M)) : 0; };
+function glide(down) {
+  if (glideRaf) return;
+  const s = stops(), from = scrollY;
+  const to = down ? s.find((v) => v > from + 2) : [...s].reverse().find((v) => v < from - 2);
+  if (to === undefined) return;
+  // l'image suit directement le geste : pas de double lissage, départ immédiat, arrivée douce
+  if (raf) { cancelAnimationFrame(raf); raf = 0; }
+  gLock = true;
+  const homeLeg = Math.min(from, to) < s[1] - 2;
+  const t0 = performance.now(), dur = homeLeg ? 1050 : 820;
+  const ease = (t) => 1 - (1 - t) ** 3;
+  const p0 = cur, q0 = qC, p1 = pOf(to), q1 = qOf(to);
+  const step = (now) => {
+    const t = Math.min(1, (now - t0) / dur), e = ease(t);
+    target = cur = p0 + (p1 - p0) * e;
+    qT = qC = q0 + (q1 - q0) * e;
+    render(cur); renderAbout(qC);
+    if (!touchUI || t >= 1) scrollTo({top: from + (to - from) * e, behavior: 'instant'});
+    if (t < 1) glideRaf = requestAnimationFrame(step);
+    else { glideRaf = 0; target = cur = p1; qT = qC = q1; }
+  };
+  glideRaf = requestAnimationFrame(step);
+}
+const roomOpen = () => !room.classList.contains('off');
+const atAbout = () => qT > 0.98;
+const abCanDown = () => abIn.scrollTop + abIn.clientHeight < abIn.scrollHeight - 1;
+let abLast = 0;
+abIn.addEventListener('scroll', () => { abLast = Date.now(); }, {passive: true});
+addEventListener('wheel', (e) => {
+  if (roomOpen() || e.ctrlKey) return;
+  if (e.target.closest && e.target.closest('.disks') && Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+  if (atAbout() && e.target.closest && e.target.closest('#about')) {
+    // on laisse défiler le contenu de la page À propos ; arrivé en haut, un nouveau geste ramène aux disquettes
+    if (e.deltaY > 0 && abCanDown()) return;
+    if (e.deltaY < 0 && abIn.scrollTop > 0) return;
+    if (Date.now() - abLast < 350) { e.preventDefault(); return; }
+  }
+  e.preventDefault();
+  const now = performance.now(), gap = now - lastWheelT;
+  lastWheelT = now;
+  if (gLock) { if (glideRaf || gap < 250) return; gLock = false; }
+  if (Math.abs(e.deltaY) < 1) return;
+  glide(e.deltaY > 0);
+}, {passive: false});
+let ty0 = null, tx0 = 0, abNative = false;
+addEventListener('touchstart', (e) => { ty0 = e.touches[0].clientY; tx0 = e.touches[0].clientX; abNative = false; }, {passive: true});
+addEventListener('touchmove', (e) => {
+  if (roomOpen() || ty0 === null || abNative) return;
+  const dy = ty0 - e.touches[0].clientY, dx = tx0 - e.touches[0].clientX;
+  if (Math.abs(dx) > Math.abs(dy)) return;           // glissement horizontal : carrousel des disquettes
+  if (atAbout() && e.target.closest && e.target.closest('#about')) {
+    if ((dy > 0 && abCanDown()) || (dy < 0 && abIn.scrollTop > 0)) { abNative = true; return; }
+    if (Date.now() - abLast < 350) { e.preventDefault(); return; }
+  }
+  e.preventDefault();
+  if (Math.abs(dy) < 8) return;
+  glide(dy > 0);
+  ty0 = null;
+}, {passive: false});
+addEventListener('keydown', (e) => {
+  if (roomOpen() || (e.target.closest && e.target.closest('input, textarea, select, button, a'))) return;
+  if (atAbout()) {                                   // sur À propos, les touches font défiler le texte d'abord
+    const dn = ['ArrowDown', 'PageDown', ' '].includes(e.key), up = ['ArrowUp', 'PageUp'].includes(e.key);
+    const step = e.key.startsWith('Arrow') ? 80 : abIn.clientHeight * 0.85;
+    if (dn) { e.preventDefault(); if (abCanDown()) abIn.scrollBy({top: step, behavior: 'smooth'}); return; }
+    if (up && abIn.scrollTop > 0) { e.preventDefault(); abIn.scrollBy({top: -step, behavior: 'smooth'}); return; }
+  }
+  if (['ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); glide(true); }
+  else if (['ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); glide(false); }
+});
+const goMenu = (smooth) => scrollTo({top: track.offsetHeight - innerHeight, behavior: smooth ? 'smooth' : 'instant'});
+hint.addEventListener('click', (e) => { e.preventDefault(); glide(true); });
+ahint.addEventListener('click', (e) => { e.preventDefault(); glide(true); });
+$('#abBack').addEventListener('click', () => { abIn.scrollTop = 0; glide(false); });
+
+// ---------- Ouverture d'une disquette : la disquette s'agrandit et devient l'interface ----------
+const fill = (d, i) => `background:linear-gradient(${(i * 67) % 360}deg,${d.hues[i % 4]},${d.hues[(i + 2) % 4]})`;
+const playIcon = '<span class="play" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="#80AF82"><path d="M3 1.5l9 5.5-9 5.5z"/></svg></span>';
+// IMAGE : sections PHOTO / GRAPHISME, choisies dans l'écran de la barre
+const sectList = (id, s) => { document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.s === s)); $('#tabs').classList.toggle('g', s === 'graph'); return ITEMS[id].filter((x) => x[3] && x[3].sect === s); };
+document.querySelectorAll('#tabs button').forEach((b) => b.addEventListener('click', () => {
+  if (b.classList.contains('on') || !rg.d) return;
+  const list = sectList(rg.d.id, b.dataset.s);
+  carEl.classList.remove('glitch'); void carEl.offsetWidth; carEl.classList.add('glitch');
+  setTimeout(() => {
+    $('#roomCount').textContent = String(list.length).padStart(2, '0') + ' FICHIERS';
+    buildRing(rg.d, list); ringIntro();
+  }, 140);
+}));
+function open(id, instant) {
+  const d = DISKS.find((x) => x.id === id);
+  const sects = ITEMS[id].some((x) => x[3] && x[3].sect);
+  $('#roomTitle').textContent = d.label;
+  $('#tabs').hidden = !sects;
+  const list = sects ? sectList(id, 'photo') : ITEMS[id];
+  $('#roomCount').textContent = String(list.length).padStart(2, '0') + ' FICHIERS';
+  buildRing(d, list);
+  document.querySelector('.demo').style.display = list.some((x) => x[3]) ? 'none' : '';
+  history.replaceState(null, '', '#' + id);
+  document.body.classList.add('lock');
+  room.scrollTop = 0;
+  const src = document.querySelector(`.disk[data-id="${id}"] .face`);
+  const r = src && !instant ? src.getBoundingClientRect() : null;
+  if (!r || !r.width || matchMedia('(prefers-reduced-motion: reduce)').matches) { room.classList.remove('off'); ringIntro(); return; }
+  insert(src, r);
+}
+
+// ---------- Idée A : la disquette entre dans un lecteur, puis l'écran s'allume comme un vieux moniteur ----------
+const anim = (el, k, o) => el.animate(k, {fill: 'forwards', ...o}).finished;
+const wait = (ms) => new Promise((res) => setTimeout(res, ms));
+let busy = false;
+// lecteur de disquette (maquette de Yonel) : fente en haut, LED verte, ▶ ❚❚, grille, logo ELECTRONICS
+const DRIVE_H = 132, DRIVE_SLOT = 22.5;
+const DRIVE = (() => {
+  const lines = Array.from({length: 13}, (_, i) => `<rect x="160" y="${75 + i * 3.6}" width="151" height="1.3" fill="#5c5c5c"/>`).join('');
+  return `<svg viewBox="0 0 793 132" aria-hidden="true"><defs>
+<linearGradient id="drvB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#666"/><stop offset=".86" stop-color="#626262"/><stop offset="1" stop-color="#4f4f4f"/></linearGradient>
+<linearGradient id="drvP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a9a9a"/><stop offset=".25" stop-color="#c4c4c4"/><stop offset="1" stop-color="#cfcfcf"/></linearGradient>
+<filter id="drvG" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+<rect width="793" height="132" rx="24" fill="url(#drvB)"/>
+<rect x="2" y="2" width="789" height="128" rx="22" fill="none" stroke="#555" stroke-width="3"/>
+<path d="M95 0H698V22Q698 29 691 29H102Q95 29 95 22Z" fill="#353535"/>
+<rect x="95" y="17.5" width="603" height="10.5" rx="5.2" fill="#0c0c0c"/>
+<rect class="slot-on" x="95" y="17.5" width="603" height="10.5" rx="5.2" fill="#B9E3BB"/><rect class="slot-on" x="95" y="15" width="603" height="16" rx="8" fill="#80AF82" filter="url(#drvG)"/>
+<circle cx="765" cy="22" r="10.5" fill="#56704a"/>
+<circle class="led-on" cx="765" cy="22" r="16" fill="#a0ff6e" filter="url(#drvG)"/><circle class="led-on" cx="765" cy="22" r="10.5" fill="#a0ff6e"/>
+<rect x="10" y="71" width="773" height="53" rx="11" fill="#575757"/>
+<rect x="12" y="73" width="769" height="49" rx="10" fill="url(#drvP)"/>
+<rect x="17" y="79" width="54" height="34" rx="11" fill="#3a3a3a"/><path d="M36 89L53 96L36 103Z" fill="#d6d6d6"/>
+<rect x="82" y="79" width="54" height="34" rx="11" fill="#3a3a3a"/><rect x="101" y="89" width="5" height="15" rx="1" fill="#d6d6d6"/><rect x="111" y="89" width="5" height="15" rx="1" fill="#d6d6d6"/>
+${lines}
+<image href="electronics.png" x="727" y="78" width="50" height="36"/>
+</svg>`;
+})();
+async function insert(src, r) {
+  if (busy) return; busy = true;
+  const W = innerWidth, H = innerHeight;
+  const ov = document.createElement('div');
+  ov.className = 'ins';
+  const dw = Math.min(W * 0.92, 600), slotY = H * 0.74, dh = dw * DRIVE_H / 793, sy = dw * DRIVE_SLOT / 793;
+  // la fente est centrée sur slotY ; la disquette est coupée pile sur la fente et passe devant la lèvre arrière
+  ov.innerHTML = `<div class="ins-bg"></div>
+<div class="ins-drive" style="width:${dw}px;top:${slotY - sy}px">${DRIVE}</div>
+<div class="ins-clip" style="height:${slotY}px"><div class="ins-disk">${src.innerHTML}${(src.parentElement.querySelector('.stickers') || {outerHTML: ''}).outerHTML}</div><div class="ins-shade" style="width:${dw * 0.8}px"></div></div>
+<div class="ins-crt"></div><div class="dust" style="z-index:3"></div>`;
+  document.body.appendChild(ov);
+  const bg = ov.querySelector('.ins-bg'), disk = ov.querySelector('.ins-disk'), drive = ov.querySelector('.ins-drive'), crt = ov.querySelector('.ins-crt');
+  Object.assign(disk.style, {left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px'});
+  const tw = dw * 0.7, s = tw / r.width, th = r.height * s;
+  const tx = W / 2 - tw / 2 - r.left, ty = slotY - th - 26 - r.top;
+  // 1. le menu s'efface, le lecteur monte, la disquette se place au-dessus de la fente
+  anim(bg, [{opacity: 0}, {opacity: 1}], {duration: 300});
+  anim(drive, [{transform: 'translate(-50%, 60px)', opacity: 0}, {transform: 'translate(-50%, 0)', opacity: 1}], {duration: 420, easing: 'cubic-bezier(.16,1,.3,1)'});
+  await anim(disk, [{transform: 'none'}, {transform: `translate(${tx}px, ${ty}px) scale(${s})`}], {duration: 480, easing: 'cubic-bezier(.16,1,.3,1)'});
+  // 2. elle s'enfonce dans la fente
+  await anim(disk, [{transform: `translate(${tx}px, ${ty}px) scale(${s})`}, {transform: `translate(${tx}px, ${ty - 8}px) scale(${s})`, offset: 0.25}, {transform: `translate(${tx}px, ${ty + th + 30}px) scale(${s})`}], {duration: 420, easing: 'cubic-bezier(.5,0,.75,0)'});
+  // 3. à-coup du lecteur + fente qui s'allume
+  anim(drive, [{transform: 'translate(-50%, 0)'}, {transform: 'translate(-50%, 4px)'}, {transform: 'translate(-50%, 0)'}], {duration: 180});
+  drive.classList.add('lit');
+  haptic();
+  await wait(260);
+  // 4. allumage cathodique : une ligne verte s'étire, puis s'ouvre sur l'interface
+  crt.style.top = slotY + 'px';
+  anim(drive, [{opacity: 1}, {opacity: 0}], {duration: 200});
+  await anim(crt, [{top: slotY + 'px', transform: 'scaleX(0)', opacity: 1}, {top: H / 2 + 'px', transform: 'scaleX(1)', opacity: 1}], {duration: 260, easing: 'cubic-bezier(.16,1,.3,1)'});
+  room.classList.remove('off');
+  ringIntro();
+  room.style.clipPath = 'inset(50% 0 50% 0)';
+  bg.style.opacity = 0;
+  await Promise.all([
+    anim(room, [{clipPath: 'inset(50% 0 50% 0)', filter: 'brightness(3)'}, {clipPath: 'inset(0% 0 0% 0)', filter: 'brightness(1)'}], {duration: 380, easing: 'cubic-bezier(.16,1,.3,1)'}),
+    anim(crt, [{transform: 'scaleX(1) scaleY(1)', opacity: 1}, {transform: 'scaleX(1) scaleY(60)', opacity: 0}], {duration: 380, easing: 'ease-out'}),
+  ]);
+  room.getAnimations().forEach((a) => a.cancel());
+  room.style.clipPath = '';
+  ov.remove();
+  busy = false;
+}
+
+// Revenir pile sur le menu des disquettes (Safari remet parfois le scroll à zéro quand on bloque la page)
+function ensureMenu() {
+  document.body.classList.remove('lock');
+  const max = track.offsetHeight - innerHeight;
+  scrollTo({top: max, behavior: 'instant'});
+  target = cur = 1; qT = qC = 0;
+  render(1); renderAbout(0);
+  requestAnimationFrame(() => { if (scrollY < max - 2) scrollTo({top: max, behavior: 'instant'}); target = cur = 1; render(1); });
+}
+async function close() {
+  if (busy) return;
+  stopVideo();
+  history.replaceState(null, '', '#menu');
+  ensureMenu();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    busy = true;
+    // extinction cathodique : l'image se replie en une ligne, puis un point
+    const crt = document.createElement('div');
+    crt.className = 'ins-crt';
+    crt.style.cssText = 'position:fixed;top:50%;opacity:0;z-index:13';
+    document.body.appendChild(crt);
+    await anim(room, [{clipPath: 'inset(0% 0 0% 0)', filter: 'brightness(1)'}, {clipPath: 'inset(50% 0 50% 0)', filter: 'brightness(2.5)'}], {duration: 260, easing: 'cubic-bezier(.7,0,.84,0)'});
+    room.classList.add('off');
+    room.getAnimations().forEach((a) => a.cancel());
+    await anim(crt, [{transform: 'scaleX(1)', opacity: 1}, {transform: 'scaleX(0.002)', opacity: 1, offset: 0.8}, {transform: 'scaleX(0)', opacity: 0}], {duration: 300, easing: 'cubic-bezier(.7,0,.84,0)'});
+    crt.remove();
+    busy = false;
+  } else room.classList.add('off');
+  ensureMenu();
+  hover(null);
+  if (mobile.matches) hover(centerDisk());
+}
+$('#back').addEventListener('click', close);
+
+// ---------- Carrousel circulaire 3D : on tourne l'anneau au doigt, le média de devant affiche son détail ----------
+const ringEl = $('#ring'), carEl = $('#carousel');
+const rg = {d: null, list: [], n: 0, step: 0, radius: 0, cw: 0, ang: 0, target: 0, front: -1, raf: 0, cards: [], zoom: 0, tilt: 0, vel: 0};
+const ext = (d) => d.id === 'video' ? '.MOV' : d.id === 'image' ? '.JPG' : '';
+function buildRing(d, list) {
+  Object.assign(rg, {d, list, n: list.length, ang: 0, target: 0, front: -1});
+  ringEl.classList.toggle('sq', d.id === 'image' && !list.some((x) => x[3]));
+  ringEl.classList.toggle('tall', list.some((x) => x[3] && x[3].h > x[3].w));
+  ringEl.innerHTML = list.map((x, i) => {
+    const m = x[3];
+    if (m && m.img) return `<div class="card pic" data-i="${i}" style="--i:${i};aspect-ratio:${m.w}/${m.h};top:calc(var(--cw) * ${(-m.h / m.w / 2).toFixed(4)})"><div class="media" style="background:#111 url('${m.img}') center/cover"></div><span class="shade"></span></div>`;
+    if (!m) return `<div class="card" data-i="${i}" style="--i:${i}"><div class="media" style="${fill(d, i)}"></div>${d.id === 'video' ? playIcon : ''}<span class="shade"></span></div>`;
+    // aperçu rétro saccadé : 8 images de la vidéo qui défilent comme un flipbook
+    return `<div class="card" data-i="${i}" style="--i:${i};aspect-ratio:${m.w}/${m.h};top:calc(var(--cw) * ${(-m.h / m.w / 2).toFixed(4)})"><div class="media" style="background:#111 url('${m.src}-poster.webp') center/cover"><i class="strip" style="background-image:url('${m.src}-strip.webp')"></i></div>${playIcon}<span class="shade"></span></div>`;
+  }).join('');
+  rg.cards = [...ringEl.children];
+  layoutRing();
+}
+function layoutRing() {
+  if (!rg.n) return;
+  rg.cw = rg.cards[0].offsetWidth;
+  rg.step = 360 / rg.n;
+  rg.radius = rg.n < 3 ? rg.cw : (rg.cw * 0.54) / Math.tan(Math.PI / rg.n);
+  paintRing();
+}
+function paintRing() {
+  ringEl.style.transform = `translateZ(${-rg.radius - rg.zoom}px) rotateX(${rg.tilt}deg) rotateY(${-rg.ang}deg)`;
+  rg.cards.forEach((c, i) => {
+    let rel = ((i * rg.step - rg.ang) % 360 + 540) % 360 - 180; // -180..180, 0 = devant
+    const k = Math.min(1, Math.abs(rel) / 90);
+    const near = Math.max(0, 1 - Math.abs(rel) / rg.step); // 1 = pile devant
+    c.style.transform = `rotateY(${i * rg.step}deg) translateZ(${rg.radius + near * 40}px) scale(${0.88 + near * 0.12})`;
+    if (!c.classList.contains('pic')) c.children[0].style.transform = `translateX(${(-rel / rg.step) * 9}%)`; // parallax (vidéos seulement : les images restent entières)
+    c.lastElementChild.style.opacity = (k * 0.78).toFixed(3);
+  });
+  const f = ((Math.round(rg.ang / rg.step) % rg.n) + rg.n) % rg.n;
+  if (f !== rg.front) {
+    if (rg.front >= 0) haptic();
+    rg.front = f;
+    stopVideo();
+    rg.cards.forEach((c, i) => c.classList.toggle('front', i === f));
+    const [t, y, r, m] = rg.list[f];
+    $('#dTitle').textContent = t + (m ? '' : ext(rg.d));
+    $('#dMeta').textContent = `${y} · ${r}` + (m && m.dur ? ` · 0:${String(m.dur).padStart(2, '0')}` : '');
+    $('#dRole').textContent = m ? (m.role || 'Réalisation · Montage · Motion design') : '';
+    $('#dCam').textContent = m && m.cam ? 'Filmé au ' + m.cam : '';
+    $('#dCount').textContent = `${f + 1} / ${rg.n}`;
+    const det = $('#detail'); det.classList.remove('swap'); void det.offsetWidth; det.classList.add('swap');
+  }
+}
+// lecture de la vraie vidéo quand on touche le média de devant
+// ---------- Lecteur : la vidéo du média de devant se lance toute seule ----------
+// Un seul élément <video>, "débloqué" pendant le toucher sur la disquette, puis déplacé de carte en carte
+// (sur iPhone, c'est ce qui permet de relancer la lecture sans nouveau geste).
+const vidEl = document.createElement('video');
+vidEl.className = 'vid'; vidEl.playsInline = true; vidEl.loop = true; vidEl.preload = 'auto';
+vidEl.setAttribute('playsinline', ''); vidEl.setAttribute('webkit-playsinline', '');
+let vidCard = null;
+function unlockVideo(id) {
+  const first = (ITEMS[id] || []).find((x) => x[3] && x[3].src);
+  if (!first) return;
+  vidEl.muted = true; vidEl.src = first[3].src + '.mp4';
+  const p = vidEl.play(); if (p && p.then) p.then(() => vidEl.pause()).catch(() => {});
+}
+function stopVideo() {
+  vidEl.pause();
+  if (vidCard) vidCard.classList.remove('playing', 'muted');
+  if (vidEl.parentNode) vidEl.remove();
+  vidCard = null;
+}
+function playFront() {
+  if (room.classList.contains('off') || rg.front < 0) return;
+  const m = rg.list[rg.front][3], card = rg.cards[rg.front];
+  if (!m || !m.src || vidCard === card) return;
+  stopVideo();
+  vidCard = card;
+  const src = m.src + '.mp4';
+  if (!vidEl.src.endsWith(src)) vidEl.src = src;
+  vidEl.poster = m.src + '-poster.webp';
+  try { vidEl.currentTime = 0; } catch (e) {}
+  card.insertBefore(vidEl, card.querySelector('.play'));
+  card.classList.add('playing');
+  vidEl.muted = false;
+  vidEl.play().catch(() => {
+    // le navigateur refuse le son sans geste : on lit en muet, un toucher remet le son
+    vidEl.muted = true; card.classList.add('muted');
+    vidEl.play().catch(() => card.classList.remove('playing'));
+  });
+}
+function toggleVideo(card) {
+  if (vidCard !== card) { playFront(); return; }
+  if (vidEl.muted) { vidEl.muted = false; card.classList.remove('muted'); vidEl.play().catch(() => {}); return; }
+  if (vidEl.paused) { vidEl.play().catch(() => {}); card.classList.add('playing'); }
+  else { vidEl.pause(); card.classList.remove('playing'); }
+}
+function spin() {
+  const prev = rg.ang;
+  if (!drag2) rg.ang += (rg.target - rg.ang) * 0.09;
+  if (Math.abs(rg.target - rg.ang) < 0.02 && !drag2) rg.ang = rg.target;
+  rg.zoom += (0 - rg.zoom) * 0.075; if (rg.zoom < 0.5) rg.zoom = 0;
+  // l'anneau penche légèrement selon la vitesse : plus vivant
+  rg.vel += ((rg.ang - prev) - rg.vel) * 0.3;
+  rg.tilt += (Math.max(-6, Math.min(6, rg.vel * 1.4)) - rg.tilt) * 0.15;
+  if (Math.abs(rg.tilt) < 0.01 && rg.ang === rg.target) rg.tilt = 0;
+  paintRing();
+  rg.raf = (rg.ang !== rg.target || drag2 || rg.zoom || rg.tilt) ? requestAnimationFrame(spin) : 0;
+  if (!rg.raf || (!drag2 && Math.abs(rg.target - rg.ang) < rg.step * 0.08 && rg.zoom < 40)) playFront();
+}
+// apparition : l'anneau arrive du fond en tournant, les médias s'allument un par un
+function ringIntro() {
+  rg.zoom = 900; rg.ang = -rg.step * 2.5; rg.target = 0; rg.front = -1;
+  ringEl.classList.remove('intro'); void ringEl.offsetWidth; ringEl.classList.add('intro');
+  kick2();
+}
+const kick2 = () => { if (!rg.raf) rg.raf = requestAnimationFrame(spin); };
+const goTo = (idx) => { rg.target = Math.round(rg.ang / rg.step) * rg.step + (idx * rg.step); kick2(); };
+let drag2 = null;
+carEl.addEventListener('pointerdown', (e) => {
+  drag2 = {x: e.clientX, a: rg.ang, t: performance.now(), lx: e.clientX, v: 0, moved: false};
+  carEl.setPointerCapture(e.pointerId); kick2();
+});
+carEl.addEventListener('pointermove', (e) => {
+  if (!drag2) return;
+  const dx = e.clientX - drag2.x, now = performance.now();
+  if (Math.abs(dx) > 6) drag2.moved = true;
+  drag2.v = (e.clientX - drag2.lx) / Math.max(1, now - drag2.t); drag2.lx = e.clientX; drag2.t = now;
+  rg.ang = rg.target = drag2.a - dx * (rg.step / (rg.cw * 1.15));
+});
+function endDrag(e) {
+  if (!drag2) return;
+  const d2 = drag2; drag2 = null;
+  if (!d2.moved) {
+    // toucher une carte de côté la ramène devant
+    const hit = document.elementFromPoint(e.clientX, e.clientY);
+    const card = hit && hit.closest('.card');
+    if (card && +card.dataset.i === rg.front && rg.list[rg.front][3] && rg.list[rg.front][3].src) { toggleVideo(card); }
+    else if (card) {
+      const i = +card.dataset.i;
+      let rel = ((i * rg.step - rg.ang) % 360 + 540) % 360 - 180;
+      rg.target = rg.ang + rel; rg.target = Math.round(rg.target / rg.step) * rg.step;
+    }
+  } else {
+    // un swipe = un média maximum, dans le sens du geste
+    const base = Math.round(d2.a / rg.step) * rg.step;
+    const moved = rg.ang - base, fast = Math.abs(d2.v) > 0.35;
+    let dir = Math.abs(moved) > rg.step * 0.25 || fast ? Math.sign(fast ? -d2.v : moved) : 0;
+    rg.target = base + dir * rg.step;
+  }
+  kick2();
+}
+carEl.addEventListener('pointerup', endDrag);
+carEl.addEventListener('pointercancel', endDrag);
+let wheelLock = 0;
+carEl.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  const dv = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+  if (Math.abs(dv) < 4 || Date.now() < wheelLock) return;
+  wheelLock = Date.now() + 450; goTo(dv > 0 ? 1 : -1);
+}, {passive: false});
+addEventListener('resize', () => { if (!room.classList.contains('off')) layoutRing(); });
+addEventListener('keydown', (e) => {
+  if (room.classList.contains('off')) return;
+  if (e.key === 'ArrowRight') goTo(1);
+  else if (e.key === 'ArrowLeft') goTo(-1);
+  else if (e.key === 'Escape') close();
+});
+
+// ---------- Son d'ambiance sur le menu des disquettes, avec fondu ----------
+// Le navigateur exige un geste (toucher / clic / touche) pour débloquer le son : on le débloque au
+// premier geste, puis la musique monte et descend en fondu selon qu'on est sur les disquettes ou non.
+// iPhone : un site ne peut pas régler le volume d'un <audio> (et Web Audio est coupé par le mode
+// silencieux), donc la musique y démarre et s'arrête sans fondu. Fondu complet sur Android et ordinateur.
+const music = new Audio('belleville.mp3');
+music.loop = false; music.preload = 'auto'; music.setAttribute('playsinline', ''); window.__music = music;
+const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const VOL = 0.85; // le fichier est déjà adouci (-8 dB) pour que ce soit doux aussi sur iPhone
+let unlocked = false, vol = 0, actx = null, gainNode = null;
+// Le fichier commence par un fondu d'entrée (2,5 s) : chaque arrivée sur les disquettes repart du début,
+// et la boucle reprend juste après le fondu pour ne pas le rejouer.
+const FADE_IN = 2.5;
+music.addEventListener('ended', () => { music.currentTime = FADE_IN; music.play().catch(() => {}); });
+const startFromTop = () => { try { music.currentTime = 0; } catch (e) {} return music.play().catch(() => {}); };
+const level = () => (room.classList.contains('off') && !document.hidden) ? seg(cur, 0.45, 1) * (1 - 0.6 * qC) : 0;
+function unlock() {
+  if (unlocked) return;
+  music.muted = true;
+  const p = music.play();
+  if (p && p.then) p.then(() => {
+    unlocked = true;
+    if (level() < 0.02) music.pause();
+    music.muted = false;
+  }).catch(() => { music.muted = false; });
+}
+['pointerdown', 'pointerup', 'click', 'keydown', 'touchend'].forEach((ev) => addEventListener(ev, unlock, {passive: true}));
+function applyVol(v) {
+  if (gainNode) gainNode.gain.setTargetAtTime(v, actx.currentTime, 0.05);
+  else try { music.volume = Math.max(0, Math.min(1, v)); } catch (e) {}
+}
+const canFade = () => !!gainNode || !isIOS;
+setInterval(() => {
+  if (!unlocked) return;
+  const L = level();
+  if (canFade()) {
+    vol += (L * VOL - vol) * 0.07;                    // fondu progressif (~1,5 s)
+    if (Math.abs(L * VOL - vol) < 0.004) vol = L * VOL;
+    applyVol(vol);
+    if (vol > 0.002 && music.paused) startFromTop();
+    else if (vol <= 0.002 && L === 0 && !music.paused) music.pause();
+  } else {                                            // vieux iPhone sans session audio : pas de fondu possible
+    if (L > 0.3 && music.paused) startFromTop();
+    else if (L < 0.3 && !music.paused) music.pause();
+  }
+}, 50);
+
+// ---------- Formulaire de contact (Web3Forms : le message arrive par e-mail) ----------
+{
+  const form = $('#abForm'), st = $('#abSt'), btn = $('#abSend'), bar = form.querySelector('.ab-bar i');
+  const KEY = 'da4121d9-29b3-4400-8393-1af01770c4ea';
+  const say = (t, cls) => { st.className = 'ab-st' + (cls ? ' ' + cls : ''); st.innerHTML = t; };
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    if (fd.get('botcheck')) return;
+    const name = String(fd.get('name') || '').trim(), email = String(fd.get('email') || '').trim();
+    const message = String(fd.get('message') || '').trim(), projet = String(fd.get('projet') || '');
+    const miss = !name ? 'name' : !email ? 'email' : !message ? 'message' : '';
+    if (miss) { say('NOM, E-MAIL ET MESSAGE REQUIS<b class="cur">_</b>', 'err'); form.elements[miss].focus(); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say('ADRESSE E-MAIL INVALIDE<b class="cur">_</b>', 'err'); form.elements.email.focus(); return; }
+    btn.disabled = true; btn.firstChild.textContent = 'ENREGISTREMENT';
+    form.classList.remove('done'); form.classList.add('busy');
+    bar.style.width = '0'; requestAnimationFrame(() => { bar.style.width = '70%'; });
+    say('ÉCRITURE SUR LA DISQUETTE…');
+    try {
+      const r = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+        body: JSON.stringify({access_key: KEY, subject: `Portfolio · ${projet || 'Message'} · ${name}`, from_name: 'Portfolio VIVARES Yonel', name, email, 'type de projet': projet || 'Non précisé', message}),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.success) throw new Error(j.message || 'refus');
+      bar.style.width = '100%';
+      form.classList.add('done');
+      form.reset();
+      haptic();
+      say('MESSAGE ENREGISTRÉ<b class="cur">_</b> Réponse très vite.', 'ok');
+    } catch (err) {
+      bar.style.width = '0';
+      say('ÉCHEC DE L\'ENVOI<b class="cur">_</b> Réessayer, ou écrire sur Instagram.', 'err');
+    }
+    form.classList.remove('busy');
+    btn.disabled = false; btn.firstChild.textContent = 'ENVOYER';
+  });
+}
+
+// ---------- Mini showreel en fond de l'accueil ----------
+{
+  const reel = ITEMS.projet.filter((x) => x[3]).map((x) => x[3].src + '-strip.webp');
+  const lay = [...document.querySelectorAll('#reel .rl')];
+  let ri = Math.floor(Math.random() * reel.length), li = 0;
+  const next = () => {
+    if (scrollY > innerHeight * 0.5 || document.hidden) return;
+    const l = lay[li % 2]; li++;
+    l.style.backgroundImage = `url('${reel[ri++ % reel.length]}')`;
+    lay.forEach((x) => x.classList.toggle('on', x === l));
+  };
+  next(); setInterval(next, 3400);
+}
+// ---------- Coup de pouce : si personne ne bouge, les mots s'écartent et la page se soulève ----------
+{
+  let idleT = 0, nudged = false;
+  const h1 = $('#intro h1');
+  const arm = () => { clearTimeout(idleT); if (!nudged) idleT = setTimeout(nudge, 4800); };
+  function nudge() {
+    if (nudged || scrollY > 10 || !room.classList.contains('off')) return;
+    nudged = true;
+    $('#stage').animate([{transform: 'none'}, {transform: 'translateY(-18px)', offset: .45}, {transform: 'translateY(3px)', offset: .75}, {transform: 'none'}], {duration: 1400, easing: 'ease-in-out'});
+  }
+  ['pointerdown', 'wheel', 'touchstart', 'keydown', 'scroll'].forEach((ev) => addEventListener(ev, arm, {passive: true}));
+  setTimeout(arm, 2600);
+}
+
+render(0);
+if (mobile.matches) centerOn('projet', true);
+addEventListener('resize', () => { if (mobile.matches) centerOn(memo, true); });
+// dès le chargement, le carrousel est déjà placé sur la bonne disquette (pas de recentrage à l'arrivée)
+requestAnimationFrame(() => { if (mobile.matches) { centerOn(memo, true); hover(memo); } });
+document.fonts && document.fonts.ready.then(() => { if (mobile.matches && !ready) centerOn(memo, true); });
+document.fonts && document.fonts.ready.then(() => render(cur));
+const h = location.hash.slice(1);
+if (h === 'menu' || DISKS.some((d) => d.id === h)) { goMenu(false); target = cur = progress(); render(cur); }
+if (DISKS.some((d) => d.id === h)) open(h, true);
+}
+</script>
+</body>
+</html>
